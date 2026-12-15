@@ -6,6 +6,7 @@ pipeline {
     }
     triggers {
         githubPush()
+        pollSCM('H/2 ****')
     }
     environment {
         COMPOSE_PROJECT_NAME = 'car-rental-crms'

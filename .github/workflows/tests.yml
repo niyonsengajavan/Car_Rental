@@ -6,13 +6,17 @@ on:
       - main
       - master
   pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   phpunit:
-    name: PHP ${{ matrix.php-version }}
+    name: PHP ${{ matrix.php-version }} PHPUnit
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
