@@ -1,0 +1,28 @@
+
+FROM jenkins/jenkins:lts-jdk21
+
+USER root
+
+# Use HTTPS for Debian repositories
+RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources
+
+# Install PHP, extensions and Docker CLI
+RUN apt-get -o Acquire::Retries=5 update \
+    && apt-get install -y --no-install-recommends \
+       php-cli \
+       php-mbstring \
+       php-xml \
+       php-curl \
+       php-zip \
+       php-mysql \
+       unzip \
+       curl \
+       docker.io \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Composer
+RUN curl -fsSL https://getcomposer.org/installer -o /tmp/composer-setup.php \
+    && php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer \
+    && rm /tmp/composer-setup.php
+
+USER jenkins
