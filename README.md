@@ -41,7 +41,7 @@ The initialization script only runs on a new, empty Compose database volume. You
 
 ### Run under XAMPP
 
-Use your existing `car_rental` database; no schema import is needed. If `.env` exists, set `DB_NAME=car_rental`, `DB_HOST=127.0.0.1`, `DB_USER=root`, and an empty `DB_PASSWORD` for the default XAMPP setup. Visit `http://localhost/Car%20Rental/public/`. Ensure PHP has `pdo_mysql`, `mbstring`, and `fileinfo` enabled. The project root is not the Apache document root; serve the `public/` directory in production.
+Use your existing `car_rental` database; no schema import is needed. If `.env` exists, set `DB_NAME=car_rental`, `DB_HOST=127.0.0.1`, `DB_USER=root`, and an empty `DB_PASSWORD` for the default XAMPP setup. Visit `http://localhost/Car%20Rental/` for the welcome page; sign-in, sign-up, and app links open under `public/`. Ensure PHP has `pdo_mysql`, `mbstring`, and `fileinfo` enabled. The project root is not the Apache document root; serve the `public/` directory in production.
 
 ## Testing and validation
 
