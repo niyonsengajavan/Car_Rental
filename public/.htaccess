@@ -1,0 +1,5 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^(?!index\.php$|health\.php$|metrics\.php$).+\.php$">
+    Require all denied
+</FilesMatch>

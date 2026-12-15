@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: Car Rental
+    orgId: 1
+    folder: Car Rental
+    type: file
+    disableDeletion: true
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

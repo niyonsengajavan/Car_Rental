@@ -1,0 +1,7 @@
+.git
+.env
+vendor
+.phpunit.cache
+tests
+README.md
+REPORT.md

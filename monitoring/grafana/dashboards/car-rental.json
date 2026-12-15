@@ -1,0 +1,41 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "id": 1,
+      "targets": [{ "expr": "crms_vehicles_total", "legendFormat": "Vehicles", "refId": "A" }],
+      "title": "Vehicles in fleet",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "id": 2,
+      "targets": [{ "expr": "crms_customers_total", "legendFormat": "Customers", "refId": "A" }],
+      "title": "Registered customers",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 8 },
+      "id": 3,
+      "targets": [
+        { "expr": "crms_bookings_pending", "legendFormat": "Pending", "refId": "A" },
+        { "expr": "crms_bookings_approved", "legendFormat": "Approved", "refId": "B" },
+        { "expr": "crms_bookings_active", "legendFormat": "Active", "refId": "C" }
+      ],
+      "title": "Bookings by status",
+      "type": "timeseries"
+    }
+  ],
+  "schemaVersion": 39,
+  "title": "Car Rental Overview",
+  "uid": "car-rental-overview",
+  "version": 1
+}
