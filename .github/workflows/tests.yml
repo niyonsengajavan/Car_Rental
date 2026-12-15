@@ -1,19 +1,22 @@
-
-name: Car Rental - Automated Tests
+name: Tests
 
 on:
   push:
     branches:
       - main
       - master
-
   pull_request:
     branches:
       - main
       - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  test:
+  phpunit:
+    name: PHP 8.2 PHPUnit
     runs-on: ubuntu-latest
 
     steps:
@@ -24,7 +27,27 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
+          extensions: mbstring, fileinfo, pdo_mysql, pdo_sqlite
+          coverage: none
 
-      - name: Check PHP files
+      - name: Validate Composer metadata
+        run: composer validate --no-check-publish
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Lint PHP files
+        run: find app config public tests -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Run PHPUnit
         run: |
-          find . -name "*.php" -not -path "./vendor/*" -exec php -l {} \;
+          mkdir -p build
+          vendor/bin/phpunit --configuration phpunit.xml --log-junit build/phpunit.xml
+
+      - name: Upload PHPUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpunit-results
+          path: build/phpunit.xml
+          if-no-files-found: ignore

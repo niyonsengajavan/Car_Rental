@@ -1,0 +1,38 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: car-rental-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: car-rental
+  template:
+    metadata:
+      labels:
+        app: car-rental
+    spec:
+      containers:
+        - name: car-rental-container
+          image: car-rental-crms:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          env:
+            - name: DB_HOST
+              value: car-rental-mysql
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_NAME
+              value: car_rental
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: car-rental-db
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: car-rental-db
+                  key: password
